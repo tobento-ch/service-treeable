@@ -444,7 +444,7 @@ class ArrayTreeTest extends TestCase
         ];
         
         $items = (new ArrayTree($items, 'name', 'parent'))
-            ->sort(fn ($a, $b) => $a['name'] > $b['name'])
+            ->sort(fn ($a, $b) => $a['name'] <=> $b['name'])
             ->create();
         
         $this->assertEquals(
