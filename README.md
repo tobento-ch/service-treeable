@@ -24,7 +24,7 @@ composer require tobento/service-treeable
 
 ## Requirements
 
-- PHP 8.0 or greater
+- PHP 8.4 or greater
 
 ## Highlights
 
@@ -98,11 +98,11 @@ $tree = new ArrayTree($items, 'id', 'parent_id', 'level', 'children', 'parentIte
 use Tobento\Service\Treeable\ArrayTree;
 
 // sort by array key.
-$items = (new ArrayTree($items, 'name', 'parent'))->sort('name')->create();
+$items = new ArrayTree($items, 'name', 'parent')->sort('name')->create();
 
 // sort by callable.
-$items = (new ArrayTree($items, 'name', 'parent'))
-    ->sort(fn ($a, $b) => $a['name'] > $b['name'])
+$items = new ArrayTree($items, 'name', 'parent')
+    ->sort(fn ($a, $b) => $a['name'] <=> $b['name'])
     ->create();
 ```
 
@@ -111,7 +111,7 @@ $items = (new ArrayTree($items, 'name', 'parent'))
 ```php
 use Tobento\Service\Treeable\ArrayTree;
 
-$items = (new ArrayTree($items, 'name', 'parent'))
+$items = new ArrayTree($items, 'name', 'parent')
     ->filter(fn($i) => $i['name'] === 'cars')
     ->create();
 ```
@@ -123,7 +123,7 @@ On the each() method, the tree data structure has already been build, so you may
 ```php
 use Tobento\Service\Treeable\ArrayTree;
 
-$items = (new ArrayTree($items, 'name', 'parent'))
+$items = new ArrayTree($items, 'name', 'parent')
     ->each(function($item, $level) {
 
         if ($level >= 1) {
@@ -142,7 +142,7 @@ $items = (new ArrayTree($items, 'name', 'parent'))
 ```php
 use Tobento\Service\Treeable\ArrayTree;
 
-$items = (new ArrayTree($items, 'name', 'parent'))
+$items = new ArrayTree($items, 'name', 'parent')
     ->parents('BMW', function($item) {
         $item['active'] = true;
         return $item;
@@ -314,7 +314,7 @@ $items = [
 $tree = new ArrayTree($items, 'name', 'parent');
 
 // change the children key if needed.
-$html = (new Traverser($tree->create(), 'children'))
+$html = new Traverser($tree->create(), 'children')
     ->before(function($level) {
         return '<ul>';
     })
@@ -355,7 +355,7 @@ $tree = new Tree([
     new Item('BMW', 'cars'),
 ]);
 
-$html = (new Traverser($tree->create()))
+$html = new Traverser($tree->create())
     ->before(function($level) {
         return '<ul>';
     })
